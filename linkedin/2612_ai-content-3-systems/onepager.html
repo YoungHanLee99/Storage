@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI-Made Content: Three Systems</title>
+<style>
+  :root{
+    --surface:#ffffff;
+    --panel:#f5f7fa;
+    --rule:#e3e7ee;
+    --ink:#191919;
+    --ink-2:#4a4f59;
+    --ink-3:#7a808b;
+    --lv1:#84b9f3;  /* permitted / soft law   (ramp step 250) */
+    --lv2:#257de0;  /* case-by-case           (ramp step 450) */
+    --lv3:#0f4a96;  /* firm requirement       (ramp step 650) */
+    --off:#e6e9ef;
+    --navy:#0e2a4d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1350px;background:var(--surface)}
+  body{font-family:"Inter",sans-serif;color:var(--ink);padding:56px 60px 40px;display:flex;flex-direction:column;font-feature-settings:"ss01","cv11"}
+  .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--lv3);font-weight:600}
+  h1{font-family:"Bitstream Charter",Georgia,serif;font-weight:700;font-size:43px;line-height:1.13;letter-spacing:-.01em;margin-top:12px}
+  .dek{font-size:17.5px;line-height:1.45;color:var(--ink-2);margin-top:12px;max-width:900px}
+
+  .legend{display:flex;align-items:center;gap:22px;margin-top:22px;font-size:14px;color:var(--ink-2)}
+  .legend .lab{font-weight:600;color:var(--ink)}
+  .legend .item{display:flex;align-items:center;gap:8px}
+
+  .meter{display:inline-flex;gap:3px}
+  .meter i{display:block;width:13px;height:7px;border-radius:2px;background:var(--off)}
+  .l1 .meter i:nth-child(-n+1){background:var(--lv1)}
+  .l2 .meter i:nth-child(-n+2){background:var(--lv2)}
+  .l3 .meter i:nth-child(-n+3){background:var(--lv3)}
+
+  .grid{display:grid;grid-template-columns:156px repeat(3,minmax(0,1fr));column-gap:10px;row-gap:14px;margin-top:22px}
+  .colhead{padding:0 2px 2px;display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--ink)}
+  .colhead b{font-size:19px;font-weight:700}
+  .colhead span{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--ink-3)}
+  .rowhead{padding:16px 6px 0 0}
+  .rowhead .n{font-family:"Bitstream Charter",Georgia,serif;font-size:30px;font-weight:700;color:var(--lv3);line-height:1}
+  .rowhead .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-top:10px}
+  .rowhead .q{font-family:"Bitstream Charter",Georgia,serif;font-size:20.5px;line-height:1.25;font-weight:700;margin-top:6px}
+
+  .cell{background:var(--panel);border-radius:10px;padding:17px 15px 15px;display:flex;flex-direction:column}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .chip{display:inline-block;font-size:15.5px;font-weight:700;padding:7px 10px;border-radius:6px;line-height:1.1;white-space:nowrap}
+  .l1 .chip{background:var(--lv1);color:#0b2140}
+  .l2 .chip{background:var(--lv2);color:#ffffff}
+  .l3 .chip{background:var(--lv3);color:#ffffff}
+  .txt{font-size:15px;line-height:1.45;color:var(--ink);margin-top:12px;flex:1}
+  .cite{font-family:"JetBrains Mono",monospace;font-size:11px;line-height:1.45;color:var(--ink-3);margin-top:10px;padding-top:8px;border-top:1px solid var(--rule)}
+
+  .take{margin-top:30px;background:var(--navy);color:#fff;border-radius:12px;padding:22px 26px 24px}
+  .take h2{font-family:"Bitstream Charter",Georgia,serif;font-size:23px;font-weight:700;line-height:1.2}
+  .take ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:14px}
+  .take li{font-size:15px;line-height:1.45;color:#dfe7f2;display:flex;gap:10px}
+  .take li b{font-family:"Bitstream Charter",Georgia,serif;font-size:22px;color:var(--lv1);line-height:1}
+  .take li strong{color:#fff;font-weight:600}
+
+  footer{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3)}
+  footer .who{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+  <div class="kicker">AI-made content &nbsp;·&nbsp; Korea / United States / Japan</div>
+  <h1>They agree on who can be an author.<br>They split on almost everything around it.</h1>
+  <p class="dek">Three questions every creative company now faces, across three legal systems. As of December 1, 2026.</p>
+
+  <div class="legend">
+    <span class="lab">Constraint on a company</span>
+    <span class="item l1"><span class="meter"><i></i><i></i><i></i></span>Permitted / soft law</span>
+    <span class="item l2"><span class="meter"><i></i><i></i><i></i></span>Case-by-case</span>
+    <span class="item l3"><span class="meter"><i></i><i></i><i></i></span>Firm requirement</span>
+  </div>
+
+  <div class="grid">
+    <div></div>
+    <div class="colhead"><b>Korea</b><span>KR</span></div>
+    <div class="colhead"><b>United States</b><span>US</span></div>
+    <div class="colhead"><b>Japan</b><span>JP</span></div>
+
+    <!-- Row 1: Authorship -->
+    <div class="rowhead"><div class="n">1</div><div class="k">Authorship</div><div class="q">Who can be the author?</div></div>
+    <div class="cell l3">
+      <div class="top"><span class="chip">Human only</span><span class="meter"><i></i><i></i><i></i></span></div>
+      <p class="txt">Only the human contribution is registrable. The government now plans to require AI-use disclosure at registration.</p>
+      <p class="cite">Copyright Act §2(1) · KCC Guide (2025) · MCST (Nov. 2026)</p>
+    </div>
+    <div class="cell l3">
+      <div class="top"><span class="chip">Human only</span><span class="meter"><i></i><i></i><i></i></span></div>
+      <p class="txt">Prompts alone are not enough. AI-generated parts must be disclosed and disclaimed when registering.</p>
+      <p class="cite">Thaler v. Perlmutter (D.C. Cir. 2025), cert. denied 2026 · USCO</p>
+    </div>
+    <div class="cell l3">
+      <div class="top"><span class="chip">Human only</span><span class="meter"><i></i><i></i><i></i></span></div>
+      <p class="txt">Needs creative intent and contribution. Detailed prompts that specify the expression may count.</p>
+      <p class="cite">Copyright Act Art. 2(1)(i) · Agency for Cultural Affairs (2024)</p>
+    </div>
+
+    <!-- Row 2: Training -->
+    <div class="rowhead"><div class="n">2</div><div class="k">Training</div><div class="q">Can you train on others' works?</div></div>
+    <div class="cell l2">
+      <div class="top"><span class="chip">Fair use, untested</span><span class="meter"><i></i><i></i><i></i></span></div>
+      <p class="txt">No text-and-data-mining exception. A non-binding 2026 government guide applies the four factors; commercial crawling is not excluded per se.</p>
+      <p class="cite">Copyright Act §35-5 · MCST Guide (Feb. 2026)</p>
+    </div>
+    <div class="cell l2">
+      <div class="top"><span class="chip">Fair use, litigated</span><span class="meter"><i></i><i></i><i></i></span></div>
+      <p class="txt">Two trial courts found training on books fair use on their records. The first appellate ruling rejected it for a competing, non-generative tool.</p>
+      <p class="cite">Bartz; Kadrey (N.D. Cal. 2025) · Thomson Reuters v. ROSS (3d Cir. 2026)</p>
+    </div>
+    <div class="cell l1">
+      <div class="top"><span class="chip">Statutory exception</span><span class="meter"><i></i><i></i><i></i></span></div>
+      <p class="txt">Allowed when the use is not for enjoying the expression, unless it unreasonably harms rights holders. Outputs are still tested for similarity and reliance.</p>
+      <p class="cite">Copyright Act Art. 30-4</p>
+    </div>
+
+    <!-- Row 3: Labeling -->
+    <div class="rowhead"><div class="n">3</div><div class="k">Labeling</div><div class="q">Must you label AI output?</div></div>
+    <div class="cell l3">
+      <div class="top"><span class="chip">Statutory duty</span><span class="meter"><i></i><i></i><i></i></span></div>
+      <p class="txt">Operators must give notice and mark generative output; realistic deepfakes need visible labels. Fines deferred during a grace period.</p>
+      <p class="cite">AI Basic Act Art. 31 (in force Jan. 2026)</p>
+    </div>
+    <div class="cell l2">
+      <div class="top"><span class="chip">Patchwork</span><span class="meter"><i></i><i></i><i></i></span></div>
+      <p class="txt">No federal mandate. State laws target large AI providers and deepfakes; disclosure arises mainly at copyright registration.</p>
+      <p class="cite">e.g., California AI Transparency Act</p>
+    </div>
+    <div class="cell l1">
+      <div class="top"><span class="chip">Soft law</span><span class="meter"><i></i><i></i><i></i></span></div>
+      <p class="txt">A promotion framework without penalties. Transparency is expected through government guidelines, not statute.</p>
+      <p class="cite">AI Promotion Act (2025) · AI Guidelines for Business</p>
+    </div>
+  </div>
+
+  <div class="take">
+    <h2>Crossing borders? Design for the darkest cell in each row.</h2>
+    <ol>
+      <li><b>1</b><span><strong>Keep a per-work record of human decisions.</strong> It is your registration file in Seoul and Washington, and your evidence of contribution in Tokyo.</span></li>
+      <li><b>2</b><span><strong>Source training data as if it will be litigated:</strong> lawfully acquired, and never a substitute for the original.</span></li>
+      <li><b>3</b><span><strong>Label to the Korean standard.</strong> It is the strictest of the three, and it travels.</span></li>
+    </ol>
+  </div>
+
+  <footer>
+    <span><span class="who">Young Han Lee</span> &nbsp;·&nbsp; Korea &amp; U.S. (D.C.) attorney</span>
+    <span>Not legal advice &nbsp;·&nbsp; Full citations in the first comment</span>
+  </footer>
+</body>
+</html>
