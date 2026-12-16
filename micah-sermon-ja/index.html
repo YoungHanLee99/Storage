@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Micah sermon in Japanese</title>
+<meta name="claude:search" content="A listening page for a Japanese translation of an Advent sermon on Micah 1:1–7. It plays a synthesized Japanese audio reading with chapter jumps, speed control and a bottom player bar, and highlights each paragraph of the text as it is read. Deep violet header with an Advent wreath of four candles, three of them lit. Also known as a sermon audiobook, read-along transcript or podcast-style player.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16111d);--ink:light-dark(#1d1724,#eee8f3);--mute:light-dark(#5d5566,#b3a9bd);--vio:#2c1a45;--vio2:#3d2760;--gold:#f2b632;--rose:#e07fa3;--hl:light-dark(#fff3d1,#3a2e17);--line:light-dark(#e6e0ec,#2e2639)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;overflow-x:clip;padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--vio);color:#f7f1ea}
+.hero{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+h1{font:700 clamp(32px,5.4vw,52px)/1.08 "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;margin:0 0 10px;letter-spacing:.01em}
+.sub{margin:0 0 22px;color:#d9cfe6;font-size:16px}
+.big{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,p[tabindex]:focus-visible,.ch button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.play{width:72px;height:72px;border-radius:50%;border:0;background:var(--gold);color:#2a1a05;display:grid;place-items:center;flex:none}
+.play svg{width:30px;height:30px}
+.big .t{font-size:16px;color:#e7def2}
+.big .t b{font-size:22px;color:#fff;font-weight:700}
+.ch{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 14px}
+.ch button{width:100%;min-height:44px;background:none;border:0;border-bottom:1px solid #ffffff24;display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:start;padding:6px 2px;font-size:15px;color:#efe7f7}
+.ch button span:last-child{color:#bfb2d0;font-variant-numeric:tabular-nums;flex:none}
+.ch button.on{color:var(--gold)}
+.ch button.on span:last-child{color:var(--gold)}
+.art svg{width:100%;height:auto;display:block;max-height:420px}
+main{max-width:720px;margin:0 auto}
+h2{font:700 clamp(22px,3vw,28px)/1.3 "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;margin:48px 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+h2 small{font:400 14px/1 "Zen Kaku Gothic New",sans-serif;color:var(--mute);font-variant-numeric:tabular-nums;flex:none}
+main p{margin:0 -12px 6px;padding:8px 12px;border-radius:10px;cursor:pointer;transition:background-color .3s}
+main p.now{background:var(--hl)}
+main p:hover{background:color-mix(in srgb,var(--hl) 55%,transparent)}
+.notes{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-size:15px;line-height:1.7;color:var(--mute)}
+.notes h3{font-size:16px;color:var(--ink);margin:0 0 8px}
+.notes ul{padding-left:1.2em;margin:0}
+.notes a{color:inherit}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--vio2);color:#f7f1ea;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-shadow:0 -6px 24px #0003;z-index:5}
+.bar .in{max-width:1240px;margin:0 auto;display:grid;gap:6px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff14;display:grid;place-items:center;flex:none}
+.ib svg{width:22px;height:22px}
+.ib.p{background:var(--gold);color:#2a1a05}
+.tm{font-variant-numeric:tabular-nums;font-size:14px;color:#e1d7ee;margin-inline-start:4px}
+.cur{flex:1 1 140px;font-size:14px;color:#e1d7ee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+select{font:inherit;font-size:16px;min-height:44px;border-radius:22px;border:0;background:#ffffff14;color:#fff;padding:0 12px}
+select option{color:#111}
+label.fo{display:flex;align-items:center;gap:6px;font-size:14px;min-height:44px;cursor:pointer}
+label.fo input{width:20px;height:20px;accent-color:var(--gold)}
+input[type=range]{width:100%;height:28px;accent-color:var(--gold);margin:0;cursor:pointer}
+.err{background:#7a1f2b;color:#fff;padding:10px 14px;border-radius:8px;margin-top:14px;display:none}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.art{order:-1;max-width:340px;margin:0 auto -8px}.art svg{max-height:220px}.cur{display:none}}
+@media(prefers-reduced-motion:reduce){.fl{animation:none!important}main p{transition:none}}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl 2.4s ease-in-out infinite alternate}
+.fl:nth-of-type(2){animation-delay:-.8s}.fl:nth-of-type(3){animation-delay:-1.6s}
+@keyframes fl{from{transform:scale(1,1)}to{transform:scale(.94,1.06)}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="hero">
+  <div>
+   <h1>ミカ書1章1–7節</h1>
+   <p class="sub">説教・日本語訳　｜　待降節第三週　｜　朗読27分</p>
+   <div class="big">
+    <button class="play" id="bigplay" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico" d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button>
+    <div class="t"><b id="bigtime">0:00</b> / <span id="bigdur">--:--</span><br><span id="bigsec">はじめから再生</span></div>
+   </div>
+   <div class="err" id="err">The audio could not load. Try reopening the page.</div>
+   <ol class="ch" id="ch"></ol>
+  </div>
+  <div class="art" aria-hidden="true">
+   <svg viewBox="0 0 400 330">
+    <defs>
+     <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f2b632" stop-opacity=".55"/><stop offset="1" stop-color="#f2b632" stop-opacity="0"/></radialGradient>
+     <linearGradient id="cv" x1="0" x2="1"><stop offset="0" stop-color="#6b4a9e"/><stop offset="1" stop-color="#4a2f78"/></linearGradient>
+     <linearGradient id="cr" x1="0" x2="1"><stop offset="0" stop-color="#ec9bb8"/><stop offset="1" stop-color="#c9638a"/></linearGradient>
+    </defs>
+    <circle cx="200" cy="120" r="150" fill="url(#glow)"/>
+    <ellipse cx="200" cy="268" rx="170" ry="44" fill="#1d102f"/>
+    <g>
+     <rect x="96" y="150" width="34" height="112" rx="4" fill="url(#cv)"/>
+     <rect x="166" y="120" width="34" height="132" rx="4" fill="url(#cv)"/>
+     <rect x="236" y="128" width="34" height="126" rx="4" fill="url(#cr)"/>
+     <rect x="290" y="160" width="34" height="104" rx="4" fill="url(#cv)"/>
+     <ellipse cx="113" cy="150" rx="17" ry="4" fill="#8a69bd"/><ellipse cx="183" cy="120" rx="17" ry="4" fill="#8a69bd"/><ellipse cx="253" cy="128" rx="17" ry="4" fill="#f3b8cc"/><ellipse cx="307" cy="160" rx="17" ry="4" fill="#8a69bd"/>
+     <rect x="111" y="138" width="3" height="12" fill="#2a2230"/><rect x="181" y="108" width="3" height="12" fill="#2a2230"/><rect x="251" y="116" width="3" height="12" fill="#2a2230"/><rect x="305" y="150" width="3" height="10" fill="#2a2230"/>
+     <path class="fl" d="M112.5 139c-9-10-6-22 0-32 6 10 9 22 0 32z" fill="#f2b632"/>
+     <path class="fl" d="M182.5 109c-9-10-6-22 0-32 6 10 9 22 0 32z" fill="#f2b632"/>
+     <path class="fl" d="M252.5 117c-9-10-6-22 0-32 6 10 9 22 0 32z" fill="#f2b632"/>
+     <path d="M112.5 136c-4-5-3-11 0-16 3 5 4 11 0 16zM182.5 106c-4-5-3-11 0-16 3 5 4 11 0 16zM252.5 114c-4-5-3-11 0-16 3 5 4 11 0 16z" fill="#fff4cf"/>
+    </g>
+    <g fill="#2f6b3f">
+     <ellipse cx="200" cy="262" rx="160" ry="30" fill="#24512f"/>
+     <path d="M48 258c20-22 52-26 72-8-22 2-46 10-72 8zM104 276c18-24 56-30 80-10-26 2-52 12-80 10zM170 282c22-22 60-24 82-4-28 0-54 8-82 4zM240 278c20-22 58-26 80-6-26 0-52 10-80 6zM300 262c18-20 46-22 60-6-20 0-40 8-60 6z"/>
+     <path d="M70 246c26-12 54-10 72 4-26-2-50 2-72-4zM250 246c26-12 56-12 78 2-28 0-52 4-78-2z" fill="#3d8a52"/>
+    </g>
+    <g fill="#c0303f"><circle cx="92" cy="262" r="6"/><circle cx="150" cy="278" r="6"/><circle cx="214" cy="284" r="6"/><circle cx="276" cy="276" r="6"/><circle cx="334" cy="258" r="6"/></g>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<main class="band" id="text"></main>
+
+<div class="bar" role="region" aria-label="Player">
+ <div class="in">
+  <input type="range" id="seek" min="0" max="1" step="1" value="0" aria-label="Position">
+  <div class="row">
+   <button class="ib" id="back" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z" fill="currentColor"/><text x="12" y="16.2" font-size="6.5" text-anchor="middle" fill="currentColor" font-family="sans-serif" font-weight="700">15</text></svg></button>
+   <button class="ib p" id="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico" d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button>
+   <button class="ib" id="fwd" aria-label="Forward 30 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z" fill="currentColor"/><text x="12" y="16.2" font-size="6.5" text-anchor="middle" fill="currentColor" font-family="sans-serif" font-weight="700">30</text></svg></button>
+   <span class="tm"><span id="tnow">0:00</span> / <span id="tdur">--:--</span></span>
+   <span class="cur" id="cur"></span>
+   <select id="rate" aria-label="Speed"><option value="0.9">0.9×</option><option value="1" selected>1.0×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option><option value="1.5">1.5×</option></select>
+   <label class="fo"><input type="checkbox" id="follow" checked> Follow text</label>
+  </div>
+ </div>
+</div>
+
+<audio id="au" src="micah-sermon-ja.mp3" preload="metadata"></audio>
+<script type="application/json" id="data">{"title": "ミカ書1章1–7節 説教（日本語訳）", "dur": 1615.1, "secs": [{"h": "主のような神はほかにいない", "p": ["「あなたのような神が、ほかにあるでしょうか。あなたは、ご自分のものである民の残りの者の咎を寛大に扱い、罪を赦してくださいます。いつまでも怒り続けることはなさいません。それは、あわれみを施すことを喜ばれるからです。」アーメン。", "この世に、神様のような方は誰一人いないということです。神様のように私たちを愛してくださる方もなく、神様のように私たちの過ちを赦してくださる方もなく、神様のように私たちにあわれみを施してくださる方もいないということです。", "預言者ミカは、エルサレムから南西へ約40キロ離れた、モレシェトという小さな田舎の村の出身でした。聖書は、彼の両親が誰であったのか、またどのような家柄に生まれたのかについて、記録を残していません。しかし大切なのは、神様が小さな田舎の村モレシェト出身のミカに御言葉を託し、その時代を目覚めさせる預言者として立ててくださったということです。", "ミカと同じ時代に活動した預言者たちがいました。預言者イザヤ、預言者ホセア、そして預言者アモスです。イザヤはおもにエルサレムを中心に活動し、神様の聖さと、メシアによる救いと回復を宣べ伝えました。ホセアも、絶えず神様に背き続けるイスラエルの民に向かって、彼らを決して見捨てない神様の愛を宣べ伝えました。そしてアモスは、貧しく弱い人々を抑圧し搾取する社会の指導者たちの不義を指摘しながら、神様の正義と公義を宣べ伝えました。", "ところで、私たちが今日から黙想するこのミカ書には、イザヤ、ホセア、アモスという三人の預言者が伝えた大切なメッセージが、ともに込められているのです。ミカはイザヤのようにメシアによる救いと回復を宣べ伝え、ホセアのようにご自分の民に対する神様の赦しと愛を宣べ伝え、アモスのように社会の指導者たちの不義を指摘して、神様の公義と正義を宣べ伝えました。ですからミカ書は、神様の公義と愛、裁きと回復、そしてメシアによる救いの希望が、ともに込められた御言葉だと言えるのです。", "特に、クリスマスを待ち望むこの待降節を過ごす中で、必ず覚えておくべきことがあります。イエス・キリストがベツレヘムでお生まれになることを預言した預言者こそ、このミカだという事実です。ミカ書5章2節はこう語ります。「しかし、ベツレヘム・エフラタよ、あなたはユダの氏族の中で最も小さい者だが、イスラエルを治める者が、あなたから出る。」イエス様がお生まれになる約700年前に、預言者ミカはすでに、メシアがベツレヘムでお生まれになることを預言していたのです。"], "t": 7.43, "pt": [7.43, 29.3, 51.32, 83.7, 125.15, 168.17]}, {"h": "裁きの中にも救いの約束を", "p": ["国が崩れていくこの絶望的な時代に、神様は預言者ミカを通して、やがて来られるメシアについての希望の御言葉を伝えさせてくださったのです。", "愛する皆さん、ここで私たちは、神様がミカ書を通して語ろうとしておられる大切な原則に気づかされます。神様は裁きを語られながらも救いを約束され、イスラエルの罪を語られながらも回復の御言葉を宣べてくださったということです。これこそ、私たちがミカ書を黙想するときに見つめるべき、霊的な流れなのです。", "では、神様はどのような時代に預言者ミカを召され、また彼を通して、イスラエルの民にどのような御言葉を伝えようとされたのでしょうか。まず1節の御言葉を、ともに見ていきたいと思います。1節をご一緒に読みましょう。"], "t": 211.34, "pt": [211.34, 224.58, 253.98]}, {"h": "三人の王の時代", "p": ["「ユダの王ヨタム、アハズ、ヒゼキヤの時代に、モレシェトの人ミカに臨んだ主の言葉。これは、サマリアとエルサレムについてのものである。」アーメン。", "今日の本文1節には、ミカが活動した時代の三人の王が登場します。南ユダのヨタム王、アハズ王、そしてヒゼキヤ王です。この三人の王が治めた時代を見ていくと、神様がなぜミカを召され、なぜ彼を通してこれほど厳粛な御言葉を語られたのかを、理解することができます。", "まず、ミカが活動した時代の国際情勢です。ミカが活動した紀元前8世紀の後半は、古代近東の強大国アッシリアが周辺の国々を征服し、勢力を拡大していた、政治的な激動期でした。その中で北イスラエルと南ユダは、アッシリアの脅威を前に、恐れおののくしかありませんでした。そしてついに紀元前722年頃、北イスラエルの首都サマリアがアッシリアによって陥落し、北イスラエル王国は滅亡しました。さらに紀元前701年には、アッシリアの王センナケリブが南ユダに攻め込み、エルサレムまでも脅かす事態に至ったのです。ミカは、まさにこのような国家的危機のただ中で、神様の御言葉を宣べ伝えた人だったのです。", "ところが当時のイスラエルの民には、外から迫ってくる脅威よりも、さらに深刻な問題がありました。それは、彼らの心が神様から離れつつあったということです。国の外ではアッシリアの脅威によって次第に苦しめられ、国の内では社会の指導者たちの腐敗が、ますます深刻になっていました。権力を持つ者たちは自分の財産を増やすことに没頭し、貧しく弱い民は、抑圧と搾取の中でうめいていたのです。", "このような時代背景の中で、今日の本文は三人の王を登場させます。一人目の王は、南ユダのヨタム王です。ヨタムは、神様の目にかなう正しい王でした。しかし、民の生活に深く根を下ろしていた偶像礼拝の問題を、結局解決することはできませんでした。ヨタムは神様の前に正しく生きようと努めましたが、民は依然として、堕落した生活から抜け出せなかったのです。", "二人目の王は、南ユダのアハズ王です。アハズは神様から離れ、異邦の偶像に仕えた悪い王でした。アハズが神様から離れていたことをよく表す出来事があります。アラムと北イスラエルが手を組んで南ユダを攻めてきたとき、彼は神様に助けを求めるよりも、アッシリアの王に助けを求めたのです。列王記下16章7節です。「アハズは、アッシリアの王ティグラト・ピレセルに使いを送って言った。『私はあなたのしもべであり、あなたの子です。アラムの王とイスラエルの王が私を攻めています。どうか上って来て、彼らの手から私を救ってください。』」", "なんと痛ましい場面でしょうか。神様の民を治める王が、神様ではなく異邦の国の王に向かって、自分はあなたのしもべであり子であると、告白しているのです。さらに彼は、神様の宮と王宮にあった銀と金を取り出して、アッシリアの王に贈り物として差し出しました。アッシリアが自分を救ってくれると考えたからです。しかし聖書は、その結果をこう語っています。歴代誌下28章20節です。「アッシリアの王ティグラト・ピレセルはアハズのところに来たが、かえってアハズを苦しめるだけであった。」自分を守ってくれると思っていたアッシリアが、かえって自分を苦しめる存在になったのです。自分の安全を保障してくれると思っていた世の力が、むしろ自分を脅かす力となってしまったのです。", "最後の三人目の王は、南ユダのヒゼキヤです。ヒゼキヤは父アハズとは違い、神様の前に正しい王でした。彼は偶像礼拝の場所であった高き所を取り除き、神様の宮を清め、崩れていた礼拝を回復した人でした。しかしそのヒゼキヤにも、アッシリアの脅威を前に揺らいだ瞬間がありました。アッシリアの王センナケリブが南ユダに攻め込んだとき、ヒゼキヤは宮と王宮にあった銀を差し出し、さらに宮の扉の金まではがして、アッシリアの王に納めたのです。しかしその後、アッシリアがエルサレムを脅かしたとき、ヒゼキヤは神様の宮に上って行きました。そして、アッシリアの王が送ってきた手紙を神様の前に広げ、切に祈ったのです。列王記下19章19節が、その場面を伝えています。「私たちの神、主よ。どうか今、私たちを彼の手から救い出し、地のすべての王国が、あなただけが主なる神であることを知るようにしてください。」神様はこのヒゼキヤの祈りを聞かれ、エルサレムをアッシリアの脅威から救ってくださいました。アハズはアッシリアに頼りましたが、ヒゼキヤは危機の瞬間に、もう一度神様にすがったのです。"], "t": 274.34, "pt": [274.34, 287.86, 313.5, 371.35, 408.16, 442.59, 492.08, 552.41]}, {"h": "戦車と馬ではなく、主の御名を", "p": ["愛する皆さん、このような時代に、神様は預言者ミカを召されたのです。今日の本文1節で、私たちが特に注目すべき言葉があります。それは、「モレシェトの人ミカに臨んだ主の言葉」です。まさに神様の厳粛な御言葉、主の言葉だということです。イスラエルの民が直面していた危機の根本的な原因は、アッシリアが強かったからではありませんでした。彼らの心が、神様から離れてしまったからです。イスラエルの最大の危機は、自分たちを守ってくださる神様への信仰が、弱くなってしまったことにあったのです。", "だからこそ、詩篇の作者はこう告白しています。詩篇20篇7節です。「ある者は戦車を頼みとし、ある者は馬を頼みとする。しかし私たちは、私たちの神、主の御名を頼みとする。」アーメン。当時、戦車と馬とは、強力な軍事力を意味していました。では、今日の私たちにとって、戦車と馬とは何でしょうか。それは富かもしれません。権力かもしれません。人々からの評価かもしれません。私たちが頼りにしたくなる、この世のさまざまな条件かもしれないのです。しかし、神様の民が最終的に頼るべき方は、ただ神様お一人だけです。神様に頼るとは、どんな困難に出会っても、私たちを支えてくださる神様がともにいてくださると、信じることなのです。", "愛する皆さん、世の戦車と馬に頼ることのないよう、主の御名によって祝福いたします。アーメン。ただ神様の御言葉に耳を傾けるよう、主の御名によって祝福いたします。ただ神様が私たちの人生を守ってくださるという信仰をもって、一歩一歩、信仰の旅路を走り続ける皆さんとなりますよう、主の御名によって祝福いたします。アーメン。そうです。世のさまざまな声が聞こえてくるこの時代にあって、私たちは、主の御声に従って生きていかなければならないのです。", "ところで、神様がそれほど愛しておられる民に絶えず語りかけてこられたにもかかわらず、彼らが神様の御言葉に耳を傾けず、その御言葉に従って生きず、神様から離れて生き続けるとしたら、神様はどうなさるのでしょうか。今日のミカ書1章2節以下の御言葉は、御言葉から離れて生きる人々に対して、神様がどのようになさるのかを示しています。本文2節です。「すべての国々よ、聞け。地とそこに満ちるすべてのものよ、耳を傾けよ。神である主が語られた。主はその聖なる宮から、あなたがたに対して証言された。」アーメン。"], "t": 644.38, "pt": [644.38, 691.79, 756.7, 799.93]}, {"h": "「聞け」、そして「耳を傾けよ」", "p": ["ミカは御言葉を宣べ伝えるにあたって、二つのことを語りました。「聞け」という言葉と、「耳を傾けよ」という言葉です。", "まず、「聞け」という言葉は、神様の御言葉が、すべての人が聞かなければならない、権威ある厳粛な言葉であることを示しています。神様の御言葉は、特定の人や、特定の時代の人々にだけ与えられたものではありません。当時はサマリアとエルサレムに向けて語られた厳粛な御言葉でしたが、今日、この場で頭を垂れて御言葉に聞き従おうとしている私たち一人ひとりにも、神様が与えようとしておられる御言葉なのです。神様の民である私たち皆が、聞くべき御言葉なのです。", "そして、「耳を傾けよ」という言葉は、神様の御言葉をどのような心で聞くべきかを、主が私たちに教えてくださっています。御言葉を耳だけで聞くのではなく、心で聞くということです。さらに、御言葉を心で聞くだけで終わらず、その御言葉を、私たちの生き方で生きなければならないということです。ヤコブの手紙1章22節はこう語ります。「御言葉を行う人になりなさい。聞くだけで自分を欺く者となってはいけません。」神様の御言葉をどれだけ多く聞いたかということも大切です。しかしそれ以上に大切なのは、聞いた御言葉を、どれだけ自分の生活の中で生きているか、ということです。主はそこに、私たちの信仰の量りをご覧になるのです。神様の御言葉は、私たちの耳にとどまるだけの言葉ではなく、私たちの胸に刻まれ、私たちの人生に必ず良い実を結ぶべき言葉だからです。"], "t": 849.88, "pt": [849.88, 861.38, 903.65]}, {"h": "降りて来られる神", "p": ["ところで、今日の本文2節と3節には、私たちが深く黙想すべき神様の姿が描かれています。2節には、「主はその聖なる宮から、あなたがたに対して証言された」とあります。神様はご自分の民の祈りに耳を傾け、その痛みを顧み、彼らとともにいることを望んでおられました。ところが3節を見ると、まったく違う神様の姿が現れます。3節です。「見よ、主はご自分の住まいから出て来られる。降りて来て、地の高い所を踏まれる。」神様がご自分の住まいから出て来られる、と語られています。これは、天の御座におられる神様が、この地の罪を裁くために、自ら臨まれる荘厳な姿を表しているのです。", "そして4節にはこうあります。「山々は主の下で溶け、谷は裂ける。火の前のろうのように、斜面を流れ落ちる水のように。」これは、神様の力と裁きを示す、厳粛な御言葉です。当時のイスラエルの民が安全だと思っていた堅固な要塞も、自分たちの繁栄を保証してくれると信じていたあらゆる偶像も、神様の裁きの前では何の力も発揮できない、ということを語っているのです。"], "t": 977.26, "pt": [977.26, 1035.04]}, {"h": "裁きの理由", "p": ["では、神様はなぜ、あれほど愛してこられたご自分の民を裁くと言われるのでしょうか。5節です。「これはすべて、ヤコブの背きと、イスラエルの家の罪のためである。ヤコブの背きの元は何か。サマリアではないか。ユダの高き所の元は何か。エルサレムではないか。」神様は、裁きの理由をはっきりと語っておられます。それは、イスラエルの民の罪のためだということです。", "当時、サマリアは北イスラエルの首都であり、エルサレムは南ユダの首都でした。これらの都市は政治の中心地であっただけでなく、宗教の中心地としての役割も担っていました。ところが、神様の御言葉に従って国を導くべきこの二つの都が、かえって偶像礼拝と罪の中心地となってしまったのです。神様の御名があがめられるべき場所で偶像があがめられ、神様の公義が実現されるべき場所が、不義と貪欲で満ちてしまったのです。そこで神様は、サマリアとエルサレムに向けて、裁きの御言葉を宣告されました。6節です。「それゆえ、わたしはサマリアを野原の廃墟のようにし、ぶどう畑を作る場所のようにする。わたしはその石を谷に投げ落とし、その基を露わにする。」", "サマリアは石の山のように崩れ、人々が住んでいた町は、ぶどうの木を植える畑のような所に変わってしまう、と語られているのです。そして最後の7節にはこうあります。「そのすべての偶像は粉々に砕かれ、ささげられた贈り物はすべて火で焼かれる。わたしはそのすべての偶像を打ち壊す。遊女の報酬で集めたものだから、それはまた、遊女の報酬として出て行く。」", "神様は偶像礼拝を、神様と結んだ契約を捨てる、霊的な罪だと語っておられます。神様にささげるべき愛を偶像にささげ、神様にささげるべき供え物を偶像にささげたからです。ですから、彼らがあれほど大切にしていた偶像は神様の前で粉々に砕かれ、偶像にささげられたすべての財物も、奪われるか、火で焼かれてしまうと、主ははっきりと警告しておられます。自分たちを守ってくれると信じていた偶像が、いざというときに自分たちを守ってはくれない、と神様は語っておられるのです。そしてついに紀元前722年頃、サマリアはアッシリアによって陥落し、北イスラエル王国は滅亡しました。"], "t": 1070.73, "pt": [1070.73, 1105.5, 1166.36, 1199.77]}, {"h": "今日の偶像", "p": ["この事実は、私たちに何を教えているのでしょうか。私たちが生きている今の時代において、偶像礼拝とは何を意味するのでしょうか。偶像礼拝とは、単に石や木で作られた像の前でひれ伏すことだけを意味するのではありません。神様のために守るべき私たちの心の座に、ほかの何かを座らせること、それこそが偶像礼拝なのです。", "今日、私たちにとって偶像となり得るものについて、考えてみたいと思います。将来への不安や恐れから、人々は四柱推命や運勢を見てもらったり、占いに頼ったりしています。結婚を前に相性を占ってもらったり、大切なことを前に吉凶を気にしたりすること、つまり、世の力に自分の人生を委ねてしまうこと、そのすべてが偶像礼拝なのです。", "また、富と名誉も偶像になり得ます。富を持つこと自体が悪いのではありません。社会的に認められ、自分の分野で成功すること自体が悪いのでもありません。しかし、富が神様よりも大切になり、人々からの評価が神様の喜びよりも大切になってしまうなら、それは私たちの人生の中で、偶像になり得るのです。イエス様は私たちにこう言われました。「あなたがたは、神と富とに兼ね仕えることはできない。」富は、私たちが生きていくために必要な手段であって、私たちの人生の主人にはなり得ません。神様が与えてくださったあらゆる賜物と恵みが、神様に取って代わる存在になってはならないのです。", "では愛する皆さん、神様が私たちに望んでおられることは何でしょうか。偶像礼拝の問題を解決する最も根本的な方法は、すべてを本来の場所に戻すことです。私たちの人生の最も高い座に、ただ神様だけをお迎えすることです。真の信仰とは、神様を私たちの人生の一部分にお迎えすることではなく、神様を私たちの人生の中心にお迎えすることなのです。", "愛する皆さん、神様を人生の中心にお迎えする皆さんとなりますよう、主の御名によって祝福いたします。アーメン。世にある見栄えの良いものを偶像として仕えて生きるのではなく、ただ生きておられる神様、主なる神様だけを心の中心にお迎えして生きる皆さんとなりますよう、主の御名によって祝福いたします。"], "t": 1254.68, "pt": [1254.68, 1285.0, 1316.46, 1371.27, 1406.69]}, {"h": "待降節の希望", "p": ["愛する皆さん、約2700年前にイスラエルの民に向かって叫ばれたこの神様の御言葉は、今この時代を生きる私たちにとっても、今なお生きている、神様の厳粛な御言葉であると信じます。アーメン。", "神様は預言者ミカを通して、私たちに大切な二つのことを悟らせてくださいます。一つは、どんな状況にあっても、神様の御言葉に耳を傾けて生きなければならない、ということです。神様の御言葉に聞き従って生きる、主の民とならなければならないのです。そしてもう一つは、神様よりも愛し、神様よりも頼りにしているものが、私たちの心の偶像にならないようにしなければならない、ということです。", "皆さん、私たちは今、イエス・キリストのご降誕を待ち望む、待降節の第三週を過ごしています。ミカが活動した時代は、未来の見えない暗い時代でした。しかし神様は、その暗い時代に、ミカを通して、やがてベツレヘムにお生まれになるメシアを約束してくださいました。そしてその御言葉から約700年が過ぎ、神様の約束どおり、イエス・キリストがこの地に来てくださったのです。", "愛する兄弟姉妹の皆さん、この夜明けのひととき、私たちの心を振り返ることができますように。私たちのすべての思い煩いと恐れを、神様の前に下ろすことができますよう、主の御名によって祝福いたします。私たちの明日をご存じの神様に私たちの未来をお委ねし、私たちの弱さをすべてご存じの神様に私たちのすべての生活をお委ねし、私たちのあらゆる必要をご存じの神様に、私たちの人生のすべてをお委ねすることができますように。", "預言者ミカの名前に込められた信仰の告白のとおり、「誰が主のようでしょうか。」神様だけが私たちのまことの希望であり、神様だけが私たちの永遠の避け所であり、神様だけが私たちの人生の真実な導き手であることを信じて歩んでいく、皆さんの人生となりますよう、主の御名によって祝福いたします。そして今日も、神様の御言葉に従って生き、神様の愛のうちにとどまり、神様と美しくともに歩む、聖なる祝福された今日を過ごされますよう、主の御名によって祝福いたします。アーメン。ご一緒に祈りましょう。"], "t": 1434.68, "pt": [1434.68, 1453.56, 1490.19, 1525.84, 1566.85]}]}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=i=>document.getElementById(i);
+const a=$('au'),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const PLAY='M7 4.5v15l12.5-7.5z',PAUSE='M6 4.5h4.5v15H6zM13.5 4.5H18v15h-4.5z';
+
+$('ch').innerHTML=D.secs.map((s,i)=>`<li><button data-t="${s.t}" data-i="${i}"><span>${esc(s.h)}</span><span>${fmt(s.t)}</span></button></li>`).join('');
+$('text').innerHTML=D.secs.map((s,i)=>`<section id="s${i}"><h2><span>${esc(s.h)}</span><small>${fmt(s.t)}</small></h2>${s.p.map((p,j)=>`<p tabindex="0" data-t="${s.pt[j]}" data-i="${i}">${esc(p)}</p>`).join('')}</section>`).join('')+
+`<div class="notes"><h3>About this translation and audio</h3><ul>
+<li>Translated into Japanese from the Korean transcript of the sermon. Obvious transcription slips were corrected (for example, “about 2,700 years ago”, and King Jotham in verse 1).</li>
+<li>Bible quotations are translated from the preacher’s Korean wording, not quoted from a particular Japanese Bible edition.</li>
+<li>Section headings were added for navigation and are not read aloud.</li>
+<li>The audio is synthesized speech (Open JTalk), so some readings and intonation may sound mechanical. Voice: HTS voice “Mei” © Nagoya Institute of Technology, licensed under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</li></ul></div>`;
+
+const paras=[...document.querySelectorAll('main p[data-t]')],chips=[...document.querySelectorAll('.ch button')];
+const pt=paras.map(p=>+p.dataset.t);
+let cur=-1,userScroll=0,lastSave=0;
+const st={t:0,rate:1,follow:true};
+const store={get(){try{return JSON.parse(localStorage.getItem('micah-ja')||'{}')}catch(e){return{}}},set(v){try{localStorage.setItem('micah-ja',JSON.stringify(v))}catch(e){}}};
+
+function icon(on){for(const p of document.querySelectorAll('path.ico'))p.setAttribute('d',on?PAUSE:PLAY);for(const b of [$('play'),$('bigplay')])b.setAttribute('aria-label',on?'Pause':'Play')}
+async function toggle(){try{if(a.paused)await a.play();else a.pause()}catch(e){$('err').style.display='block'}}
+async function go(t){a.currentTime=t;update();try{await a.play()}catch(e){}}
+function update(){
+ const t=a.currentTime||0;
+ $('tnow').textContent=$('bigtime').textContent=fmt(t);
+ if(!$('seek').matches(':active'))$('seek').value=Math.floor(t);
+ let i=0;while(i+1<pt.length&&pt[i+1]<=t+.05)i++;
+ if(i!==cur){
+  paras[cur]?.classList.remove('now');cur=i;const p=paras[i];p.classList.add('now');
+  const si=+p.dataset.i;chips.forEach((c,k)=>c.classList.toggle('on',k===si));
+  $('cur').textContent=$('bigsec').textContent=D.secs[si].h;
+  if(st.follow&&!a.paused&&Date.now()-userScroll>5000)p.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ }
+ st.t=t;
+ if(Date.now()-lastSave>4000){lastSave=Date.now();store.set(st)}
+}
+
+$('play').addEventListener('click',toggle);$('bigplay').addEventListener('click',toggle);
+$('back').addEventListener('click',()=>{a.currentTime=Math.max(0,a.currentTime-15);update()});
+$('fwd').addEventListener('click',()=>{a.currentTime=Math.min(a.duration||D.dur,a.currentTime+30);update()});
+$('seek').addEventListener('input',e=>{a.currentTime=+e.target.value;update()});
+$('rate').addEventListener('change',e=>{a.playbackRate=st.rate=+e.target.value;store.set(st)});
+$('follow').addEventListener('change',e=>{st.follow=e.target.checked;store.set(st)});
+$('ch').addEventListener('click',e=>{const b=e.target.closest('button');if(b){go(+b.dataset.t);document.getElementById('s'+b.dataset.i).scrollIntoView({block:'start'})}});
+$('text').addEventListener('click',e=>{const p=e.target.closest('p[data-t]');if(p&&!getSelection().toString())go(+p.dataset.t)});
+$('text').addEventListener('keydown',e=>{const p=e.target.closest('p[data-t]');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(+p.dataset.t)}});
+for(const ev of['wheel','touchmove'])addEventListener(ev,()=>userScroll=Date.now(),{passive:true});
+a.addEventListener('timeupdate',update);
+a.addEventListener('play',()=>icon(true));a.addEventListener('pause',()=>{icon(false);store.set(st)});
+a.addEventListener('error',()=>$('err').style.display='block');
+a.addEventListener('loadedmetadata',()=>{const d=a.duration||D.dur;$('seek').max=Math.floor(d);$('tdur').textContent=$('bigdur').textContent=fmt(d);if(st.t>0&&st.t<d-5){a.currentTime=st.t}a.playbackRate=st.rate;update()});
+$('tdur').textContent=$('bigdur').textContent=fmt(D.dur);$('seek').max=Math.floor(D.dur);
+
+function restore(d){Object.assign(st,store.get(),d||{});$('rate').value=String(st.rate);$('follow').checked=st.follow;if(a.readyState>0&&st.t){a.currentTime=st.t;a.playbackRate=st.rate}update()}
+window.claude?.hot?.snapshot?.(()=>({t:a.currentTime||st.t,rate:st.rate,follow:st.follow}));
+window.claude?.hot?.ready?window.claude.hot.ready(restore):restore(window.claude?.hot?.data);
+
+try{if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:D.title,artist:'説教・日本語訳',album:'待降節'});
+ const ms=navigator.mediaSession;ms.setActionHandler('play',()=>a.play());ms.setActionHandler('pause',()=>a.pause());
+ ms.setActionHandler('seekbackward',()=>{a.currentTime=Math.max(0,a.currentTime-15)});ms.setActionHandler('seekforward',()=>{a.currentTime+=30})}}catch(e){}
+}
+</script>
+</body>
+</html>
